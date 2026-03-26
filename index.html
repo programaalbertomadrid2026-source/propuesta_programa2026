@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa Decanato 2026-2029 - Facultad de Arte</title>
+    
+    <!-- Tailwind CSS para los estilos -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons para los iconos -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Animación suave para la transición de contenido */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        
+        /* Personalización de la barra de desplazamiento */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f8fafc; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a7f3d0; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #34d399; 
+        }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans text-slate-700 antialiased overflow-hidden">
+
+    <div class="h-screen w-full flex flex-col md:flex-row">
+        
+        <!-- Cabecera Móvil -->
+        <div class="md:hidden bg-emerald-100 p-4 flex justify-between items-center shadow-sm border-b border-emerald-200 z-30 relative">
+            <div>
+                <h1 class="text-sm font-bold text-emerald-900 truncate max-w-[250px]">PROGRAMA DECANATO</h1>
+                <p class="text-xs text-emerald-700">ALBERTO MADRID LETELIER</p>
+            </div>
+            <button id="mobileMenuBtn" class="p-2 hover:bg-emerald-200 rounded-lg transition-colors text-emerald-900 focus:outline-none">
+                <i data-lucide="menu" id="mobileMenuIcon"></i>
+            </button>
+        </div>
+
+        <!-- Menú Lateral (Sidebar) -->
+        <aside id="sidebar" class="hidden md:flex flex-col absolute md:relative top-0 left-0 w-full md:w-80 h-full bg-emerald-50 border-r border-emerald-100 z-20 shadow-lg md:shadow-none transition-transform duration-300">
+            
+            <div class="p-6 md:p-8 border-b border-emerald-200 bg-emerald-50 mt-[72px] md:mt-0">
+                <h2 class="text-xs tracking-widest text-emerald-600 font-semibold mb-1 uppercase">FACULTAD DE ARTE</h2>
+                <h1 class="text-2xl font-bold text-emerald-900 mb-4 leading-tight">PROGRAMA DECANATO</h1>
+                
+                <div class="mt-6 space-y-2">
+                    <p class="text-sm text-slate-600 flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 mr-2"></span>
+                        Candidato: <strong class="ml-1 text-emerald-900">ALBERTO MADRID LETELIER</strong>
+                    </p>
+                    <p class="text-sm text-slate-600 flex items-center">
+                        <span class="w-2 h-2 rounded-full bg-slate-400 mr-2"></span>
+                        Periodo: abril 2026 – abril 2029
+                    </p>
+                </div>
+            </div>
+
+            <nav id="navLinks" class="flex-1 overflow-y-auto p-4 space-y-1 bg-emerald-50">
+                <!-- Los enlaces de navegación se inyectarán aquí -->
+            </nav>
+            
+            <div class="p-6 text-xs text-emerald-700/70 text-center border-t border-emerald-200 bg-emerald-50">
+                UPLA - Facultad de Arte<br/>2026 - 2029
+            </div>
+        </aside>
+
+        <!-- Área de Contenido Principal -->
+        <main class="flex-1 overflow-y-auto bg-slate-50 relative p-4 md:p-10 lg:p-12 scroll-smooth">
+            <div class="w-full max-w-4xl mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-12">
+                
+                <header class="bg-emerald-50/50 border-b border-slate-200 px-6 py-8 md:px-12 md:py-10 flex items-center gap-4">
+                    <div class="p-3 bg-emerald-100 text-emerald-700 rounded-xl shadow-sm border border-emerald-200">
+                        <i id="headerIcon" data-lucide="home" class="w-6 h-6 md:w-8 md:h-8"></i>
+                    </div>
+                    <h2 id="contentTitle" class="text-3xl md:text-4xl font-extrabold text-emerald-900 tracking-tight">
+                        Introducción
+                    </h2>
+                </header>
+
+                <div id="contentBody" class="p-6 md:p-12 text-base md:text-lg animate-fade-in">
+                    <!-- El contenido de la sección se inyectará aquí -->
+                </div>
+                
+            </div>
+        </main>
+    </div>
+
+    <!-- Lógica de la aplicación -->
+    <script>
+        // Datos del programa
+        const programData = [
+            {
+                id: 'intro',
+                title: 'Introducción',
+                icon: 'home',
+                content: `
+                    <div class="space-y-4 text-slate-700 leading-relaxed">
+                        <p>
+                            El presente documento constituye el Programa de Decanato para la Facultad de Arte, correspondiente al período abril 2026 – abril 2029, presentado por el candidato Alberto Madrid Letelier. Su elaboración ha sido el resultado de un proceso reflexivo que recoge el diagnóstico compartido por la comunidad académica, estudiantil y de funcionarios, así como los aprendizajes extraídos de la gestión desarrollada durante los años 2024-2025.
+                        </p>
+                        <p>
+                            El programa se estructura en torno a cuatro ejes estratégicos —<strong class="text-emerald-900 font-semibold">Docencia, Vinculación con el Medio, Investigación y Creación Artística, y Gestión</strong>— que operan de manera articulada bajo una visión común: consolidar una Facultad de Arte que avance en excelencia académica, investigación de alto nivel, creación artística y vinculación con el medio como un eje transversal, sustentada en una gestión participativa y alineada con el Plan Estratégico Institucional y el Plan de Desarrollo de Facultad para afrontar los desafíos de la política pública.
+                        </p>
+                        <p>
+                            Cada línea de acción —desde la creación de la carrera de Arquitectura hasta la formalización de la Coordinación de Creación Artística en la VIPEI— ha sido pensada como respuesta a las necesidades, potencialidades y desafíos que los propios integrantes de esta Facultad han identificado en su quehacer cotidiano. Se incorpora también una estrategia comunicacional orientada a fortalecer la colaboración interna, la participación y el sentido de pertenencia, así como a posicionar externamente a la Facultad como referente en arte, educación, investigación y vinculación con el medio.
+                        </p>
+                        <div class="mt-8 p-6 bg-emerald-50 border-l-4 border-emerald-500 rounded-r-lg italic text-emerald-900 shadow-sm">
+                            "Este programa es, ante todo un compromiso compartido. Invita a cada académico, estudiante y funcionario a hacerse parte activa de un proyecto colectivo, donde la unidad no es un punto de partida dado, sino un horizonte que construimos día a día. El camino lo haremos juntos."
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'vision',
+                title: 'Visión Estratégica',
+                icon: 'target',
+                content: `
+                    <div class="space-y-6">
+                        <p class="text-xl font-medium text-emerald-900 leading-relaxed border-b border-emerald-100 pb-6">
+                            Consolidar una Facultad de Arte que avance en excelencia académica, investigación de alto nivel, creación artística y vinculación con el medio como un eje transversal, sustentada en una gestión participativa y alineada con el Plan Estratégico Institucional y el Plan de Desarrollo de Facultad para afrontar los desafíos de la política pública.
+                        </p>
+                        
+                        <div class="overflow-x-auto mt-8 shadow-sm rounded-xl border border-emerald-100">
+                            <table class="min-w-full text-left text-sm whitespace-nowrap">
+                                <thead class="uppercase tracking-wider border-b-2 border-emerald-200 bg-emerald-50">
+                                    <tr>
+                                        <th scope="col" class="px-6 py-4 font-bold text-emerald-900">Área</th>
+                                        <th scope="col" class="px-6 py-4 font-bold text-emerald-900">Estado Actual</th>
+                                        <th scope="col" class="px-6 py-4 font-bold text-emerald-900">Proyección Futura</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-emerald-100 bg-white">
+                                    <tr class="hover:bg-emerald-50/50 transition-colors">
+                                        <td class="px-6 py-4 font-bold text-emerald-700">Docencia</td>
+                                        <td class="px-6 py-4 text-slate-600 whitespace-normal">Ofertar diversa (6 carreras); Doctorado en desarrollo</td>
+                                        <td class="px-6 py-4 text-slate-600 whitespace-normal">
+                                            <ul class="list-disc pl-4 space-y-1">
+                                                <li>Nueva carrera (Arquitectura)</li>
+                                                <li>Articulación educación continua con la creación de un magíster</li>
+                                                <li>Formulación de diplomados</li>
+                                                <li>Desarrollo de programas propedéuticos por carrera</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50/50 transition-colors">
+                                        <td class="px-6 py-4 font-bold text-emerald-700">Vinculación</td>
+                                        <td class="px-6 py-4 text-slate-600 whitespace-normal">Proyectos de alto impacto (SLEP, ADAIN); presencia en territorio</td>
+                                        <td class="px-6 py-4 text-slate-600 whitespace-normal">
+                                            <ul class="list-disc pl-4 space-y-1">
+                                                <li>Articulación MUG (Museo Universitario del Grabado)</li>
+                                                <li>ADAIN 2026</li>
+                                                <li>Continuidad del programa de apoyo a las carreras de Teatro MINCAP</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50/50 transition-colors">
+                                        <td class="px-6 py-4 font-bold text-emerald-700">Investigación y Creación Artística</td>
+                                        <td class="px-6 py-4 text-slate-600 whitespace-normal">Se ha avanzado en asignación de proyectos ANID, Fondart y publicaciones indexadas</td>
+                                        <td class="px-6 py-4 text-slate-600 whitespace-normal">
+                                            <ul class="list-disc pl-4 space-y-1">
+                                                <li>Articulación entre investigación y pregrado</li>
+                                                <li>Visibilidad de creación artística como investigación</li>
+                                                <li>Formalizar la Coordinación de creación artística en la VIPEI</li>
+                                            </ul>
+                                        </td>
+                                    </tr>
+                                    <tr class="hover:bg-emerald-50/50 transition-colors">
+                                        <td class="px-6 py-4 font-bold text-emerald-700">Gestión</td>
+                                        <td class="px-6 py-4 text-slate-600 whitespace-normal">Estructura organizacional definida según Estatutos Orgánicos vigentes</td>
+                                        <td class="px-6 py-4 text-slate-600 whitespace-normal">Gestionar planes operativos en articulación con Plan de Desarrollo de Facultad y Departamentos Académicos.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'eje1',
+                title: 'Eje 1: Docencia',
+                icon: 'book-open',
+                content: `
+                    <div class="space-y-8">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-100">
+                            <h3 class="text-xl font-extrabold text-emerald-900 mb-4 flex items-center">
+                                <span class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-sm mr-3">1.1</span> 
+                                NUEVA CARRERA: ARQUITECTURA
+                            </h3>
+                            <p class="text-slate-700 mb-5 leading-relaxed">
+                                La Facultad de Arte posee una trayectoria consolidada en artes visuales, diseño, música, teatro y educación artística. La creación de la carrera de Arquitectura responde a la necesidad de expandir el espectro disciplinar hacia el hábitat, el territorio y la ciudad, áreas en las que ya existen investigaciones y creaciones en torno a imaginarios urbanos, paisaje cultural y patrimonio. Además, se vincula con el sello institucional de pertinencia territorial, considerando que Valparaíso es ciudad patrimonial con demandas específicas de formación profesional en arquitectura con sensibilidad artística y social.
+                            </p>
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <h4 class="font-bold text-emerald-900 mb-3">Gestión y recursos:</h4>
+                                <ul class="space-y-3 text-slate-700">
+                                    <li class="flex items-start"><i data-lucide="chevron-right" class="w-5 h-5 text-emerald-500 mt-0.5 mr-2 flex-shrink-0"></i> <span><strong class="text-emerald-800">Dependencia inicial:</strong> del Departamento de Artes Integradas.</span></li>
+                                    <li class="flex items-start"><i data-lucide="chevron-right" class="w-5 h-5 text-emerald-500 mt-0.5 mr-2 flex-shrink-0"></i> <span><strong class="text-emerald-800">Planta académica mixta:</strong> académicos de la Facultad (áreas de arte, diseño, dibujante proyectista) más prestaciones de servicio de otras unidades Institucionales y contrataciones específicas.</span></li>
+                                    <li class="flex items-start"><i data-lucide="chevron-right" class="w-5 h-5 text-emerald-500 mt-0.5 mr-2 flex-shrink-0"></i> <span><strong class="text-emerald-800">Gestión de espacios:</strong> talleres, laboratorio de computación y software especializado, biblioteca.</span></li>
+                                    <li class="flex items-start"><i data-lucide="chevron-right" class="w-5 h-5 text-emerald-500 mt-0.5 mr-2 flex-shrink-0"></i> <span><strong class="text-emerald-800">Financiamiento:</strong> postulación a fondos institucionales para nueva carrera (Fondo de Desarrollo Institucional, convenios con el MINEDUC).</span></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-100">
+                            <h3 class="text-xl font-extrabold text-emerald-900 mb-3 flex items-center">
+                                <span class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-sm mr-3">1.2</span> 
+                                ARTICULACIÓN EDUCACIÓN CONTINUA CON CREACIÓN DE UN MAGÍSTER
+                            </h3>
+                            <p class="text-slate-700 leading-relaxed mt-4">
+                                Tras la descontinuación del Magíster en Arte mención Patrimonio, se identifica una demanda de formación de postgrado en áreas que integren arte, educación y territorio. Se propone un nuevo magíster diseñado bajo un modelo escalonado que articule diplomados de educación continua como puerta de entrada y formación progresiva, aumentando la matrícula potencial y la sostenibilidad financiera.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-100">
+                            <h3 class="text-xl font-extrabold text-emerald-900 mb-3 flex items-center">
+                                <span class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-sm mr-3">1.3</span> 
+                                FORMULACIÓN DE DIPLOMADOS
+                            </h3>
+                            <p class="text-slate-700 leading-relaxed mt-4">
+                                La educación continua es una herramienta estratégica para generar recursos propios, posicionar la Facultad en el medio profesional y crear una base de estudiantes potenciales para el postgrado. Se propone una cartera de diplomados que respondan a necesidades detectadas en el diagnóstico y a las líneas de especialización de la Facultad.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl shadow-sm border border-emerald-100">
+                            <h3 class="text-xl font-extrabold text-emerald-900 mb-3 flex items-center">
+                                <span class="bg-emerald-100 text-emerald-800 px-2 py-1 rounded text-sm mr-3">1.4</span> 
+                                DESARROLLO DE PROGRAMAS PROPEDÉUTICOS POR CARRERA
+                            </h3>
+                            <p class="text-slate-700 leading-relaxed mt-4">
+                                La deserción en primer año y la heterogeneidad en la formación de ingreso exigen potenciar nuevas vías de ingreso y estrategias de nivelación y acompañamiento que fortalezcan competencias disciplinares básicas antes y durante el primer semestre.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'eje2',
+                title: 'Eje 2: Vinculación con el Medio',
+                icon: 'users',
+                content: `
+                    <div class="space-y-6">
+                        <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-emerald-500 border-t border-r border-b border-emerald-50">
+                            <h3 class="text-lg font-extrabold text-emerald-900 mb-3">2.1. ARTICULACIÓN MUG (MUSEO UNIVERSITARIO DEL GRABADO)</h3>
+                            <p class="text-slate-700 leading-relaxed">
+                                El Museo Universitario del Grabado (MUG) es un activo patrimonial y cultural de la Universidad de Playa Ancha, dependiente de la Facultad de Arte y de la Dirección General de Vinculación con el Medio. Su articulación con la vida académica debe fortalecerse para potenciar la formación de pregrado y postgrado, la investigación, la creación artística y la vinculación con la comunidad.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-emerald-500 border-t border-r border-b border-emerald-50">
+                            <h3 class="text-lg font-extrabold text-emerald-900 mb-2">2.2. ADAIN 2026</h3>
+                            <h4 class="font-bold text-emerald-700 mb-2 mt-4">Fundamentación</h4>
+                            <p class="text-slate-700 leading-relaxed">
+                                El proyecto ADAIN (Arte, Cultura y Patrimonio para el Bienestar Socioemocional) corresponde al proyecto UPA 2393, ejecutado durante 2025 con financiamiento del Ministerio de Educación. Dada su exitosa ejecución y el impacto positivo en estudiantes y docentes, se proyecta su continuidad en 2026 y su institucionalización como programa permanente de la Facultad.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-emerald-500 border-t border-r border-b border-emerald-50">
+                            <h3 class="text-lg font-extrabold text-emerald-900 mb-3">2.3. CONTINUIDAD DEL PROGRAMA DE APOYO A LA CARRERA DE TEATRO MINCAP</h3>
+                            <p class="text-slate-700 leading-relaxed">
+                                El apoyo del Ministerio de las Culturas, las Artes y el Patrimonio (MINCAP) para el programa de Apoyo de Escuelas Teatro ha sido clave para sostener actividades formativas, de creación y vinculación. Se requiere asegurar la continuidad de este programa durante el año 2026, ampliarlo y articularlo con estrategias de retención y fortalecimiento curricular.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'eje3',
+                title: 'Eje 3: Investigación y Creación',
+                icon: 'lightbulb',
+                content: `
+                    <div class="space-y-6">
+                        <div class="group bg-white p-6 rounded-xl shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-md transition-all">
+                            <h3 class="text-lg font-extrabold text-emerald-900 mb-3">3.1. ARTICULACIÓN ENTRE INVESTIGACIÓN Y PREGRADO</h3>
+                            <p class="text-slate-700 leading-relaxed">
+                                La producción investigativa destaca un avance en la postulación de proyectos tanto internos como externos. Existen semilleros incipientes, pero no institucionalizados. Se debe potenciar la incorporación de estudiantes en proyectos vigentes.
+                            </p>
+                        </div>
+
+                        <div class="group bg-white p-6 rounded-xl shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-md transition-all">
+                            <h3 class="text-lg font-extrabold text-emerald-900 mb-3">3.2. VISIBILIDAD DE CREACIÓN ARTÍSTICA COMO INVESTIGACIÓN</h3>
+                            <p class="text-slate-700 leading-relaxed">
+                                La creación artística en la Facultad es prolífica, pero su reconocimiento como producción de conocimiento equivalente a la investigación científica es aún débil en los sistemas de evaluación académica (jerarquización, concursos, acreditación). Si bien es cierto, existe una producción significativa (exposiciones, montajes, publicaciones artísticas), pero no se sistematiza bajo criterios que permitan su valoración equiparable a la investigación tradicional.
+                            </p>
+                        </div>
+
+                        <div class="group bg-white p-6 rounded-xl shadow-sm border border-emerald-100 hover:border-emerald-300 hover:shadow-md transition-all">
+                            <h3 class="text-lg font-extrabold text-emerald-900 mb-3">3.3. FORMALIZAR LA COORDINACIÓN DE CREACIÓN ARTÍSTICA EN LA VIPEI</h3>
+                            <p class="text-slate-700 leading-relaxed">
+                                Actualmente no existe una instancia formal que centralice, promueva y evalúe la creación artística en la Universidad. La creación artística aún le falta su lugar en la estructura y una coordinación que la articule con la Vicerrectoría de Investigación, Postgrado e Innovación (VIPEI). Para equiparar la creación a la investigación en términos institucionales, es necesario crear un cargo de Coordinación de Creación Artística adscrito a VIPEI, que dialogue con la Decanatura y los departamentos.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'eje4',
+                title: 'Eje 4: Gestión',
+                icon: 'settings',
+                content: `
+                    <div class="space-y-6 text-slate-700 leading-relaxed">
+                        <p class="bg-emerald-50/50 p-6 rounded-xl text-lg border border-emerald-100 shadow-sm">
+                            La gestión de una facultad compleja como la de Arte requiere pasar de una planificación reactiva y fragmentada a una <strong class="text-emerald-900">planificación estratégica articulada</strong>, donde los planes operativos anuales de la Facultad y de sus departamentos académicos se deriven directamente del <strong class="text-emerald-900">Plan de Desarrollo de Facultad</strong>, que en este programa del decanato 2026-2029 se articule y armonicen entre sí. Esto asegura coherencia institucional, uso eficiente de recursos, rendición de cuentas y sostenibilidad de las iniciativas.
+                        </p>
+                        <p class="px-2">
+                            La transición de una planificación reactiva y fragmentada a una estratégica articulada no es una sofisticación burocrática, sino una condición de posibilidad para que una facultad compleja como la de Arte pueda <strong class="text-emerald-700">desplegar su potencial con dirección, eficiencia, transparencia y permanencia en el tiempo</strong>. 
+                        </p>
+                        <p class="px-2">
+                            El programa de decanato 2026-2029 tiene aquí una oportunidad central: no solo diseñar un plan, sino instalar una <strong class="text-emerald-700">cultura de planificación estratégica</strong> que permita que los próximos años no sean una suma de gestiones aisladas, sino un período de desarrollo institucional sostenido, en el que la comunidad entera reconozca su aporte en un proyecto común.
+                        </p>
+                    </div>
+                `
+            },
+            {
+                id: 'comunicaciones',
+                title: 'Estrategia Comunicacional',
+                icon: 'message-circle',
+                content: `
+                    <div class="space-y-8 text-slate-700">
+                        <p class="text-lg md:text-xl font-medium text-center text-emerald-900 px-4 md:px-12 leading-relaxed">
+                            Consolidar una comunicación interna que fomente la colaboración, la participación y el sentido de pertenencia entre los estamentos de la Facultad, y una comunicación externa que posicione a la Facultad como referente en arte, educación, investigación y vinculación con el medio, destacando sus logros y su contribución al desarrollo sociocultural.
+                        </p>
+                        
+                        <p class="text-center px-4 md:px-12 leading-relaxed">
+                            Nuestra Facultad es un colectivo diverso que construye conocimiento artístico y pedagógico desde el territorio. Mediante la planificación participativa que nos permita avanzar juntos hacia metas comunes. Cada estamento aporta valor: académicos, estudiantes y funcionarios somos un solo equipo.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+                            <div class="bg-emerald-600 p-8 rounded-2xl text-white shadow-md flex items-center text-center transform hover:-translate-y-1 transition-transform border border-emerald-700">
+                                <p class="font-medium text-lg">“La Facultad de Arte forma profesionales con sensibilidad artística, compromiso social y excelencia académica.”</p>
+                            </div>
+                            <div class="bg-slate-400 p-8 rounded-2xl text-white shadow-md flex items-center text-center transform hover:-translate-y-1 transition-transform border border-slate-500">
+                                <p class="font-medium text-lg">“Investigación y creación artística de alto nivel con impacto en la región y el país.”</p>
+                            </div>
+                            <div class="bg-emerald-800 p-8 rounded-2xl text-white shadow-md flex items-center text-center transform hover:-translate-y-1 transition-transform border border-emerald-900">
+                                <p class="font-medium text-lg">“Vinculación con el medio: arte, cultura y patrimonio como herramientas de bienestar y transformación social.”</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                id: 'conclusion',
+                title: 'Conclusión',
+                icon: 'flag',
+                content: `
+                    <div class="space-y-6 text-slate-700 leading-relaxed">
+                        
+                        <!-- Imagen Agregada -->
+                        <div class="flex justify-center mb-10 pt-4">
+                            <img 
+                                src="https://upla.cl/facultad/arte/wp-content/uploads/2024/05/Alberto-MAdrid-.png" 
+                                alt="[Imagen de Alberto Madrid Letelier]" 
+                                class="w-48 md:w-56 lg:w-64 h-auto rounded-xl shadow-lg border-4 border-emerald-100 object-cover"
+                                onerror="this.src='https://via.placeholder.com/250x250?text=Alberto+Madrid'"
+                            >
+                        </div>
+                        
+                        <h2 class="text-2xl font-extrabold text-emerald-900 border-b border-emerald-100 pb-3 mb-6">La Unidad como Base del Trabajo Colectivo</h2>
+                        <p>
+                            El programa decanato 2026-2029 que aquí se presenta no es un conjunto de metas aisladas ni una carta de intenciones unidireccional. Es, ante todo, <strong class="text-emerald-800">un contrato de confianza y un compromiso compartido</strong> con la comunidad de la Facultad de Arte. Cada línea de acción —desde la creación de la carrera de Arquitectura hasta la formalización de la Coordinación de Creación Artística en la VIPEI— ha sido pensada desde la Decanatura como <strong class="text-emerald-800">respuesta a las necesidades, potencialidades y desafíos</strong> que los propios integrantes de esta Facultad han identificado en su quehacer cotidiano.
+                        </p>
+                        <p>
+                            La experiencia del año 2025 nos ha mostrado que, cuando trabajamos articuladamente, somos capaces de lograr hitos significativos: la adjudicación y la ejecución exitosa de proyectos ADAIN, la presencia activa de nuestros elencos en el territorio, la producción sostenida de investigación y creación artística. Pero también nos ha revelado fragilidades que solo podemos superar si actuamos como un <strong class="text-emerald-800">colectivo cohesionado</strong>: la deserción en algunas carreras y la baja matricula son un desafío que nos compromete. Como la visibilidad de la creación artística como producción de conocimiento, la necesidad de una planificación estratégica que articule a todos los niveles.
+                        </p>
+                        <p>
+                            La colaboración y la unidad no son fines en sí mismos, sino <strong class="text-emerald-800">condiciones de posibilidad</strong> para que cada iniciativa adquiera sentido y sostenibilidad. Una nueva carrera no prospera sin el compromiso de los departamentos que la acogen; un programa de retención no tiene impacto sin el involucramiento de académicos, tutores y estudiantes; un museo universitario no se articula plenamente sin la participación activa de las carreras; una política de investigación-creación no se institucionaliza sin el diálogo entre la Decanatura, la VIPEI.
+                        </p>
+                        <p class="bg-emerald-50 p-6 rounded-xl border border-emerald-200 text-emerald-900 shadow-sm my-8">
+                            Este programa se construye sobre la premisa que <strong class="font-bold">la unidad se forja en la transparencia, en la participación y en la corresponsabilidad</strong>. Por eso, hemos propuesto una estructura de gestión que integra planes operativos departamentales con el Plan de Desarrollo de Facultad, que establece reuniones de seguimiento trimestrales, que crea una Comisión de Comunicaciones y que promueve espacios de encuentro como las jornadas de planificación participativa y los reconocimientos públicos. Son estos mecanismos, pequeños y grandes, los que transforman una estructura jerárquica en una <strong class="font-bold">comunidad de pares que avanza con rumbo compartido</strong>.
+                        </p>
+                        <p>
+                            La estrategia comunicacional que acompaña este programa no es un apéndice: es el <strong class="text-emerald-800">hilo que teje la unidad</strong>. Porque una comunidad que se informa, que dialoga, que celebra sus logros y enfrenta sus dificultades con transparencia es una comunidad que confía. Y solo desde la confianza podemos asumir los desafíos que vienen: la acreditación de carreras, la consolidación del Doctorado, la expansión de la vinculación con el medio, la inclusión de nuevos campos disciplinares.
+                        </p>
+                        <p class="text-lg font-medium text-emerald-900 text-center mt-10">
+                            Invitamos a cada académico, cada estudiante, cada funcionario, cada egresado a hacerse parte activa de este proyecto colectivo. Porque una Facultad de Arte que avanza en excelencia académica, investigación de alto nivel, creación artística y vinculación con el medio no es obra de una gestión del decanato, sino el <strong class="font-bold">resultado del esfuerzo conjunto</strong> de todos quienes creemos que el arte, la educación y la cultura son herramientas fundamentales para la transformación social.
+                        </p>
+                        <div class="mt-8 p-8 bg-gradient-to-br from-emerald-100 to-emerald-50 text-emerald-900 border border-emerald-200 rounded-2xl text-center shadow-sm">
+                            <p class="text-xl md:text-2xl font-light italic leading-relaxed">
+                                "La unidad no es un punto de partida dado, sino un horizonte que construimos día a día. Este programa es la hoja de ruta; el camino lo haremos juntos."
+                            </p>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // Estado inicial
+        let activeSectionId = 'intro';
+        let isMobileMenuOpen = false;
+
+        // Elementos del DOM
+        const navLinksContainer = document.getElementById('navLinks');
+        const contentTitle = document.getElementById('contentTitle');
+        const headerIcon = document.getElementById('headerIcon');
+        const contentBody = document.getElementById('contentBody');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const sidebar = document.getElementById('sidebar');
+        const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+        // Función para renderizar el menú lateral
+        function renderNav() {
+            navLinksContainer.innerHTML = '';
+            programData.forEach(section => {
+                const isActive = section.id === activeSectionId;
+                
+                const btn = document.createElement('button');
+                btn.className = `w-full flex items-center text-left px-4 py-3.5 rounded-xl transition-all duration-200 ${
+                    isActive 
+                        ? 'bg-emerald-600 text-white shadow-md shadow-emerald-200' 
+                        : 'text-slate-600 hover:bg-emerald-100 hover:text-emerald-900'
+                }`;
+                
+                btn.onclick = () => {
+                    activeSectionId = section.id;
+                    updateContent();
+                    renderNav();
+                    
+                    // Cerrar menú móvil al hacer clic
+                    if (window.innerWidth < 768) {
+                        toggleMobileMenu();
+                    }
+                    
+                    // Hacer scroll hacia arriba en móviles
+                    document.querySelector('main').scrollTo(0, 0);
+                };
+
+                btn.innerHTML = `
+                    <span class="mr-3 ${isActive ? 'text-white' : 'text-emerald-500'}">
+                        <i data-lucide="${section.icon}" class="w-5 h-5"></i>
+                    </span>
+                    <span class="font-medium text-sm md:text-base ${isActive ? 'font-bold' : ''}">${section.title}</span>
+                `;
+                
+                navLinksContainer.appendChild(btn);
+            });
+
+            // Re-renderizar iconos de Lucide
+            lucide.createIcons();
+        }
+
+        // Función para actualizar el contenido principal
+        function updateContent() {
+            const activeSection = programData.find(s => s.id === activeSectionId);
+            
+            // Actualizar título e icono
+            contentTitle.textContent = activeSection.title;
+            headerIcon.setAttribute('data-lucide', activeSection.icon);
+            
+            // Forzar reflow para reiniciar la animación CSS
+            contentBody.classList.remove('animate-fade-in');
+            void contentBody.offsetWidth; // trigger reflow
+            contentBody.classList.add('animate-fade-in');
+            
+            // Inyectar contenido HTML
+            contentBody.innerHTML = activeSection.content;
+            
+            // Renderizar iconos que puedan estar dentro del contenido inyectado
+            lucide.createIcons();
+        }
+
+        // Función para alternar el menú en móviles
+        function toggleMobileMenu() {
+            isMobileMenuOpen = !isMobileMenuOpen;
+            
+            if (isMobileMenuOpen) {
+                sidebar.classList.remove('hidden');
+                sidebar.classList.add('flex');
+                mobileMenuIcon.setAttribute('data-lucide', 'x');
+                document.body.classList.add('overflow-hidden'); // Evitar scroll en body
+            } else {
+                sidebar.classList.add('hidden');
+                sidebar.classList.remove('flex');
+                mobileMenuIcon.setAttribute('data-lucide', 'menu');
+                document.body.classList.remove('overflow-hidden');
+            }
+            lucide.createIcons();
+        }
+
+        // Event Listeners
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Inicializar la aplicación
+        document.addEventListener('DOMContentLoaded', () => {
+            renderNav();
+            updateContent();
+        });
+
+    </script>
+</body>
+</html>
